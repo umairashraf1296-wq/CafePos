@@ -28,11 +28,18 @@ namespace CafePos.Models
             dateTimePicker.Format = DateTimePickerFormat.Custom;
         }
 
-        public static void SetButtonName(Button b1, Button b2, Button b3)
+        public static void SetButtonName(Button Save, Button Update, Button Reset)
         {
-            b1.Text = "Save";
-            b2.Text = "Update";
-            b3.Text = "Reset";
+            Save.Text = "Save";
+            Update.Text = "Update";
+            Reset.Text = "Reset";
+        }
+        public static void setlabel(Label labelName)
+        {
+            labelName.AutoSize = true;
+            labelName.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            labelName.ForeColor = Color.FromArgb(55, 65, 81);
+            labelName.Size = new Size(116, 23);
         }
         public async static Task<DataTable> GetDataTable(string StoredProcedureName)
         {
@@ -45,7 +52,6 @@ namespace CafePos.Models
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-                return dataTable;
             }
             return dataTable;
         }
@@ -56,12 +62,16 @@ namespace CafePos.Models
                 var Action = StoredProcedure.CreateParameter("@Action", Type, "string");
                 DataTable dataTable = await StoredProcedure.GetDataTable("SpFillComboBox", Action);
                 DataRow row = dataTable.NewRow();
-                row[0] = 0;
-                row[1] = "--Select--";
-                dataTable.Rows.InsertAt(row, 0);
-                ComboBox.DataSource = dataTable;
-                ComboBox.DisplayMember = "Name";
-                ComboBox.ValueMember = "Id";
+                if (dataTable != null)
+                {
+                    row[0] = 0;
+                    row[1] = "--Select--";
+                    dataTable.Rows.InsertAt(row, 0);
+                    ComboBox.DataSource = dataTable;
+                    ComboBox.DisplayMember = "Name";
+                    ComboBox.ValueMember = "Id";
+                    ComboBox.Font = new Font("Microsoft Sans Serif", 11.25F);
+                }
             }
             catch (Exception ex)
             {

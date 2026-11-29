@@ -14,9 +14,10 @@ namespace CafePos.AppForm
         private void Units_Load(object sender, EventArgs e)
         {
             Common.ConfigureGrid(dataGridViewUnits);
+            Common.SetButtonName(buttonSave, buttonUpdate, buttonClear);
             Reset();
-            Common.SetButtonName(buttonSave , buttonUpdate, buttonClear);
-            buttonUpdate.Enabled = false;
+            buttonUpdate.Location = new Point(990, 42);
+            buttonClear.Location = new Point(1130, 42);
         }
         private async void Reset()
         {
@@ -24,8 +25,8 @@ namespace CafePos.AppForm
             Getid = string.Empty;
             textBoxSearch.Text = "";
             textBoxName.Text = "";
-            buttonUpdate.Enabled = false;
-            buttonSave.Enabled = true;
+            buttonUpdate.Hide();
+            buttonSave.Show();
 
             DataTable dataTable = await Common.GetDataTable("SpUnits");
             dataGridViewUnits.DataSource = dataTable;
@@ -99,8 +100,8 @@ namespace CafePos.AppForm
                 dataGridViewUnits.CurrentRow.Selected = true;
                 Getid = dataGridViewUnits.CurrentRow.Cells[0].Value.ToString();
                 textBoxName.Text = dataGridViewUnits.CurrentRow.Cells[2].Value.ToString();
-                buttonSave.Enabled = false;
-                buttonUpdate.Enabled = true;
+                buttonSave.Hide();
+                buttonUpdate.Show();
             }
             catch (Exception ex)
             {

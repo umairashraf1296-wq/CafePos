@@ -90,7 +90,7 @@ namespace CafePos.AppForm
                     StoredProcedure.GetExecuteNonQuery("SpExpensType", Action, Name);
                 else if (_Action == "Update")
                     StoredProcedure.GetExecuteNonQuery("SpExpensType", Action, id, Name);
-                else if(_Action== "Delete") StoredProcedure.GetExecuteNonQuery("SpExpensType", Action, id);
+                else if (_Action == "Delete") StoredProcedure.GetExecuteNonQuery("SpExpensType", Action, id);
 
                 Reset();
             }
@@ -160,6 +160,11 @@ namespace CafePos.AppForm
 
         }
 
-        #endregion       
+        #endregion
+
+        private void panelForm_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

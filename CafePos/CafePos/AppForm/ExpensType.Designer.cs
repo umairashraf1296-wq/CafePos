@@ -71,6 +71,7 @@
             panelForm.Name = "panelForm";
             panelForm.Size = new Size(1518, 116);
             panelForm.TabIndex = 1;
+            panelForm.Paint += panelForm_Paint;
             // 
             // button1
             // 

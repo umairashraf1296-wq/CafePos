@@ -12,9 +12,14 @@ namespace CafePos.AppForm
         private void Expenses_Load(object sender, EventArgs e)
         {
             Common.ConfigureGrid(dataGridView);
+            Common.SetButtonName(buttonSave, buttonUpdate, buttonClear);
+            Common.dateTimePicker(dateTimePicker1);
+            Common.setlabel(label1);
+            Common.setlabel(label2);
+            Common.setlabel(label3);
+            Common.setlabel(label4);
+            labelList.Text = "EXPENSES LIST";
             Reset();
-            this.buttonSave.Text = "Save";
-            buttonClear.Text = "Refresh";
         }
 
         private async void Reset()
@@ -25,11 +30,12 @@ namespace CafePos.AppForm
                 dataGridView.DataSource = dataTable;
                 this.buttonSave.Enabled = true;
                 buttonUpdate.Enabled = false;
+                Common.fillComboBox("ExpensType", comboBox1);
+                Common.fillComboBox("PaymentMode", comboBox2);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
-                throw;
+                MessageBox.Show(ex.Message);
             }
         }
         private void dataGridViewUnits_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -40,6 +46,21 @@ namespace CafePos.AppForm
         private void buttonClear_Click(object sender, EventArgs e)
         {
             Reset();
+        }
+
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelForm_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panelGrid_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
