@@ -1,4 +1,5 @@
 ﻿using System.Data;
+using System.Windows.Forms;
 
 namespace CafePos.Models
 {
@@ -28,11 +29,14 @@ namespace CafePos.Models
             dateTimePicker.Format = DateTimePickerFormat.Custom;
         }
 
-        public static void SetButtonName(Button Save, Button Update, Button Reset)
+        public static void SetButtonName(Button? Save, Button? Update, Button? Reset)
         {
-            Save.Text = "Save";
-            Update.Text = "Update";
-            Reset.Text = "Reset";
+            if (Save != null)
+                Save.Text = "Save";
+            if (Update != null)
+                Update.Text = "Update";
+            if (Reset != null)
+                Reset.Text = "Reset";
         }
         public static void setlabel(Label labelName)
         {
@@ -70,7 +74,6 @@ namespace CafePos.Models
                     ComboBox.DataSource = dataTable;
                     ComboBox.DisplayMember = "Name";
                     ComboBox.ValueMember = "Id";
-                    ComboBox.Font = new Font("Microsoft Sans Serif", 11.25F);
                 }
             }
             catch (Exception ex)
@@ -78,5 +81,19 @@ namespace CafePos.Models
                 MessageBox.Show(ex.Message);
             }
         }
+        public static void DeleteRow(string StoredProcedureName, int Id)
+        {
+            try
+            {
+                var id = StoredProcedure.CreateParameter("@id", Id.ToString(), "int");
+                var Action = StoredProcedure.CreateParameter("@Action", "Delete", "string");
+                StoredProcedure.GetExecuteNonQuery(StoredProcedureName, Action, id);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
     }
 }
