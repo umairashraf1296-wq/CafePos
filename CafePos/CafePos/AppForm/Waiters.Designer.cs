@@ -36,7 +36,6 @@
             labelName = new Label();
             textBoxName = new TextBox();
             buttonSave = new Button();
-            buttonUpdate = new Button();
             buttonClear = new Button();
             panelGrid = new Panel();
             labelUnits = new Label();
@@ -75,7 +74,6 @@
             panelForm.Controls.Add(labelName);
             panelForm.Controls.Add(textBoxName);
             panelForm.Controls.Add(buttonSave);
-            panelForm.Controls.Add(buttonUpdate);
             panelForm.Controls.Add(buttonClear);
             panelForm.Location = new Point(24, 24);
             panelForm.Name = "panelForm";
@@ -140,23 +138,6 @@
             buttonSave.Text = "ADD UNIT";
             buttonSave.UseVisualStyleBackColor = false;
             buttonSave.Click += buttonSave_Click;
-            // 
-            // buttonUpdate
-            // 
-            buttonUpdate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            buttonUpdate.BackColor = Color.FromArgb(37, 99, 235);
-            buttonUpdate.Enabled = false;
-            buttonUpdate.FlatAppearance.BorderSize = 0;
-            buttonUpdate.FlatStyle = FlatStyle.Flat;
-            buttonUpdate.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            buttonUpdate.ForeColor = Color.White;
-            buttonUpdate.Location = new Point(1130, 42);
-            buttonUpdate.Name = "buttonUpdate";
-            buttonUpdate.Size = new Size(130, 38);
-            buttonUpdate.TabIndex = 2;
-            buttonUpdate.Text = "UPDATE";
-            buttonUpdate.UseVisualStyleBackColor = false;
-            buttonUpdate.Click += buttonUpdate_Click;
             // 
             // buttonClear
             // 
@@ -290,7 +271,6 @@
         private Label labelName;
         private TextBox textBoxName;
         private Button buttonSave;
-        private Button buttonUpdate;
         private Button buttonClear;
         private Panel panelContent;
         private Panel panelGrid;

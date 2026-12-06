@@ -61,6 +61,7 @@ namespace CafePos.AppForm
             sUPPLIERSToolStripMenuItem = new ToolStripMenuItem();
             vENDORBALANCEToolStripMenuItem = new ToolStripMenuItem();
             vENDORLEDGERToolStripMenuItem = new ToolStripMenuItem();
+            nEWVENDORSToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem4 = new ToolStripMenuItem();
             addToolStripMenuItem = new ToolStripMenuItem();
             eXITToolStripMenuItem = new ToolStripMenuItem();
@@ -71,6 +72,7 @@ namespace CafePos.AppForm
             panelHeader = new Panel();
             labelSubtitle = new Label();
             labelTitle = new Label();
+            pAYMENTMODEToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             panelHeader.SuspendLayout();
             SuspendLayout();
@@ -247,7 +249,7 @@ namespace CafePos.AppForm
             // 
             // toolStripMenuItem2
             // 
-            toolStripMenuItem2.DropDownItems.AddRange(new ToolStripItem[] { pURCHASEORDERSToolStripMenuItem, pURCHASEORDERLISTToolStripMenuItem, toolStripMenuItem5, eXPENSTypeToolStripMenuItem, eXPENSESToolStripMenuItem });
+            toolStripMenuItem2.DropDownItems.AddRange(new ToolStripItem[] { pURCHASEORDERSToolStripMenuItem, pURCHASEORDERLISTToolStripMenuItem, toolStripMenuItem5, pAYMENTMODEToolStripMenuItem, eXPENSTypeToolStripMenuItem, eXPENSESToolStripMenuItem });
             toolStripMenuItem2.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             toolStripMenuItem2.Image = (Image)resources.GetObject("toolStripMenuItem2.Image");
             toolStripMenuItem2.ImageScaling = ToolStripItemImageScaling.None;
@@ -329,7 +331,7 @@ namespace CafePos.AppForm
             // 
             // toolStripMenuItem3
             // 
-            toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { sUPPLIERSToolStripMenuItem, vENDORBALANCEToolStripMenuItem, vENDORLEDGERToolStripMenuItem });
+            toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { sUPPLIERSToolStripMenuItem, vENDORBALANCEToolStripMenuItem, vENDORLEDGERToolStripMenuItem, nEWVENDORSToolStripMenuItem });
             toolStripMenuItem3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             toolStripMenuItem3.Image = (Image)resources.GetObject("toolStripMenuItem3.Image");
             toolStripMenuItem3.ImageScaling = ToolStripItemImageScaling.None;
@@ -363,6 +365,12 @@ namespace CafePos.AppForm
             vENDORLEDGERToolStripMenuItem.Size = new Size(234, 38);
             vENDORLEDGERToolStripMenuItem.Text = "VENDOR LEDGER";
             vENDORLEDGERToolStripMenuItem.Click += vENDORLEDGERToolStripMenuItem_Click;
+            // 
+            // nEWVENDORSToolStripMenuItem
+            // 
+            nEWVENDORSToolStripMenuItem.Name = "nEWVENDORSToolStripMenuItem";
+            nEWVENDORSToolStripMenuItem.Size = new Size(234, 38);
+            nEWVENDORSToolStripMenuItem.Text = "NEW VENDORS";
             // 
             // toolStripMenuItem4
             // 
@@ -399,7 +407,7 @@ namespace CafePos.AppForm
             bACKUPToolStripMenuItem.Image = (Image)resources.GetObject("bACKUPToolStripMenuItem.Image");
             bACKUPToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             bACKUPToolStripMenuItem.Name = "bACKUPToolStripMenuItem";
-            bACKUPToolStripMenuItem.Size = new Size(236, 38);
+            bACKUPToolStripMenuItem.Size = new Size(232, 38);
             bACKUPToolStripMenuItem.Text = "BACKUP";
             bACKUPToolStripMenuItem.Click += bACKUPToolStripMenuItem_Click_1;
             // 
@@ -408,7 +416,7 @@ namespace CafePos.AppForm
             aBOUTSOFTWAREToolStripMenuItem.Image = (Image)resources.GetObject("aBOUTSOFTWAREToolStripMenuItem.Image");
             aBOUTSOFTWAREToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             aBOUTSOFTWAREToolStripMenuItem.Name = "aBOUTSOFTWAREToolStripMenuItem";
-            aBOUTSOFTWAREToolStripMenuItem.Size = new Size(236, 38);
+            aBOUTSOFTWAREToolStripMenuItem.Size = new Size(232, 38);
             aBOUTSOFTWAREToolStripMenuItem.Text = "ABOUT SOFTWARE";
             aBOUTSOFTWAREToolStripMenuItem.Click += aBOUTSOFTWAREToolStripMenuItem_Click;
             // 
@@ -417,7 +425,7 @@ namespace CafePos.AppForm
             eXITToolStripMenuItem1.Image = (Image)resources.GetObject("eXITToolStripMenuItem1.Image");
             eXITToolStripMenuItem1.ImageScaling = ToolStripItemImageScaling.None;
             eXITToolStripMenuItem1.Name = "eXITToolStripMenuItem1";
-            eXITToolStripMenuItem1.Size = new Size(236, 38);
+            eXITToolStripMenuItem1.Size = new Size(232, 38);
             eXITToolStripMenuItem1.Text = "EXIT";
             eXITToolStripMenuItem1.Click += eXITToolStripMenuItem1_Click;
             // 
@@ -460,6 +468,13 @@ namespace CafePos.AppForm
             labelTitle.Size = new Size(207, 41);
             labelTitle.TabIndex = 0;
             labelTitle.Text = "Items (Menu)";
+            // 
+            // pAYMENTMODEToolStripMenuItem
+            // 
+            pAYMENTMODEToolStripMenuItem.Name = "pAYMENTMODEToolStripMenuItem";
+            pAYMENTMODEToolStripMenuItem.Size = new Size(262, 38);
+            pAYMENTMODEToolStripMenuItem.Text = "PAYMENT MODE";
+            pAYMENTMODEToolStripMenuItem.Click += pAYMENTMODEToolStripMenuItem_Click;
             // 
             // Home
             // 
@@ -527,5 +542,7 @@ namespace CafePos.AppForm
         private Label labelTitle;
         private Label labelSubtitle;
         private ToolStripMenuItem eXPENSTypeToolStripMenuItem;
+        private ToolStripMenuItem nEWVENDORSToolStripMenuItem;
+        private ToolStripMenuItem pAYMENTMODEToolStripMenuItem;
     }
 }

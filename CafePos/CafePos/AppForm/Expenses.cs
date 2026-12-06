@@ -20,6 +20,9 @@ namespace CafePos.AppForm
             Common.setlabel(label4);
             labelList.Text = "EXPENSES LIST";
             Reset();
+            comboBox1.Font = new Font("Microsoft Sans Serif", 11.25F);
+            comboBox2.Font = new Font("Microsoft Sans Serif", 11.25F);
+
         }
 
         private async void Reset()

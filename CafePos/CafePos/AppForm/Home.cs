@@ -482,6 +482,10 @@ namespace CafePos.AppForm
 
         }
 
-
+        private void pAYMENTMODEToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PaymentMode i = new PaymentMode();
+            addUserControl(i);
+        }
     }
 }

@@ -5,7 +5,7 @@ namespace CafePos.AppForm
 {
     public partial class Units : UserControl
     {
-        public string Getid { get; set; } = string.Empty;
+        public int Getid { get; set; }
         public Units()
         {
             InitializeComponent();
@@ -13,22 +13,22 @@ namespace CafePos.AppForm
 
         private void Units_Load(object sender, EventArgs e)
         {
+
             Common.ConfigureGrid(dataGridViewUnits);
-            Common.SetButtonName(buttonSave, buttonUpdate, buttonClear);
             Reset();
-            buttonUpdate.Location = new Point(990, 42);
             buttonClear.Location = new Point(1130, 42);
         }
         private async void Reset()
         {
-            dataGridViewUnits.ClearSelection();
-            Getid = string.Empty;
+            Getid = 0;
             textBoxSearch.Text = "";
             textBoxName.Text = "";
-            buttonUpdate.Hide();
+            Common.SetButtonName(buttonSave, null, buttonClear);
             buttonSave.Show();
 
             DataTable dataTable = await Common.GetDataTable("SpUnits");
+            dataGridViewUnits.ClearSelection();
+            dataGridViewUnits.Refresh();
             dataGridViewUnits.DataSource = dataTable;
 
             if (dataGridViewUnits.Columns.Contains("Id"))
@@ -40,18 +40,16 @@ namespace CafePos.AppForm
         private void buttonSave_Click(object sender, EventArgs e)
         {
             if (textBoxName.Text != string.Empty)
-                GetExecuteNonQuery("Save");
+            {
+                if (Getid > 0)
+                    GetExecuteNonQuery("Update");
+                else
+                    GetExecuteNonQuery("Save");
+            }
             else
                 MessageBox.Show("Enter Item Name", "Warning", MessageBoxButtons.OK);
         }
 
-        private void buttonUpdate_Click(object sender, EventArgs e)
-        {
-            if (textBoxName.Text != string.Empty)
-                GetExecuteNonQuery("Update");
-            else
-                MessageBox.Show("Enter Item Name", "Warning", MessageBoxButtons.OK);
-        }
 
         private void buttonClear_Click(object sender, EventArgs e)
         {
@@ -98,10 +96,11 @@ namespace CafePos.AppForm
 
                 dataGridViewUnits.CurrentRow.Selected = true;
                 dataGridViewUnits.CurrentRow.Selected = true;
-                Getid = dataGridViewUnits.CurrentRow.Cells[0].Value.ToString();
+                Getid = Convert.ToInt32(dataGridViewUnits.CurrentRow.Cells[0].Value.ToString());
                 textBoxName.Text = dataGridViewUnits.CurrentRow.Cells[2].Value.ToString();
-                buttonSave.Hide();
-                buttonUpdate.Show();
+                Common.SetButtonName(null, buttonSave, buttonClear);
+
+
             }
             catch (Exception ex)
             {
@@ -111,13 +110,15 @@ namespace CafePos.AppForm
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Delete this unit?", "Confirm Delete",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (MessageBox.Show("Delete this unit?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                Getid = "";
-                Getid = dataGridViewUnits.CurrentRow.Cells[0].Value.ToString();
-                if (Getid != null)
-                    GetExecuteNonQuery("Delete");
+
+                Getid = Convert.ToInt16(dataGridViewUnits.CurrentRow.Cells[0].Value.ToString());
+                if (Getid > 0)
+                {
+                    Common.DeleteRow("SpUnits", Getid);
+                    Reset();
+                }
             }
         }
 
@@ -125,15 +126,13 @@ namespace CafePos.AppForm
         {
             try
             {
-                var id = StoredProcedure.CreateParameter("@id", Getid, "int");
+                var id = StoredProcedure.CreateParameter("@id", Getid.ToString(), "int");
                 var Name = StoredProcedure.CreateParameter("@Name", textBoxName.Text, "string");
                 var Action = StoredProcedure.CreateParameter("@Action", _Action, "string");
                 if (_Action == "Save")
                     StoredProcedure.GetExecuteNonQuery("SpUnits", Action, Name);
                 else if (_Action == "Update")
                     StoredProcedure.GetExecuteNonQuery("SpUnits", Action, id, Name);
-                else StoredProcedure.GetExecuteNonQuery("SpUnits", Action, id);
-
                 Reset();
             }
             catch (Exception ex)
@@ -164,11 +163,15 @@ namespace CafePos.AppForm
         private void dataGridViewUnits_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
         }
-        #endregion
 
         private void panelGrid_Paint(object sender, PaintEventArgs e)
         {
 
         }
+        private void contextMenuStrip1_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
+        }
+        #endregion
     }
 }

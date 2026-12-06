@@ -1,66 +1,58 @@
-﻿using CafePos.Models;
-using System.Data;
+﻿using System.Data;
+using CafePos.Models;
 
 namespace CafePos.AppForm
 {
     public partial class Table : UserControl
     {
+        private int GetId { get; set; }
+        private string SPName { get; set; }
         public Table()
         {
             InitializeComponent();
         }
-        public string GetId { get; set; }
         private void Table_Load(object sender, EventArgs e)
         {
+            SPName = "SpTables";
             Common.ConfigureGrid(dataGridView1);
             Reset();
-            Common.SetButtonName(buttonSave , buttonUpdate, buttonClear);
+            buttonClear.Location = new Point(1130, 42);
+
         }
         private async void Reset()
         {
-            try
-            {
-                DataTable dataTable = await Common.GetDataTable("SpTables");
-                dataGridView1.DataSource = dataTable;
+            Common.SetButtonName(buttonSave, null, buttonClear);
+            DataTable dataTable = await Common.GetDataTable(SPName);
+            dataGridView1.DataSource = dataTable;
 
-                if (dataGridView1.Columns.Contains("Id"))
-                    dataGridView1.Columns["Id"].Visible = false;
+            if (dataGridView1.Columns.Contains("Id"))
+                dataGridView1.Columns["Id"].Visible = false;
 
-                dataGridView1.ClearSelection();
+            dataGridView1.ClearSelection();
 
-                buttonUpdate.Enabled = false;
-                buttonSave.Enabled = true;
+            GetId = 0;
+            textBoxName.Text = "";
+            textBoxSearch.Text = "";
 
-                ClearSelection();
-                textBoxSearch.Text = "";
-                UpdateCount(dataTable.Rows.Count);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
+            UpdateCount(dataTable.Rows.Count);
+
         }
 
         private void buttonSave_Click(object sender, EventArgs e)
         {
             if (textBoxName.Text != string.Empty)
+            {
+                if (GetId > 0) 
+                    GetExecuteNonQuery("Update");
+                else
                 GetExecuteNonQuery("Save");
+            }
             else
                 MessageBox.Show("Enter Table Name", "Warning", MessageBoxButtons.OK);
         }
 
-        private void buttonClear_Click(object sender, EventArgs e)
-        {
-            ClearSelection();
-        }
-        private void ClearSelection()
-        {
-            textBoxSearch.Text = "";
-            textBoxName.Clear();
-            buttonUpdate.Enabled = false;
-            buttonSave.Enabled = true;
-            dataGridView1.ClearSelection();
-        }
+        private void buttonClear_Click(object sender, EventArgs e)=>Reset();
+
         private void UpdateCount(int count)
         {
             labelCount.Text = count == 1 ? "1 UNIT" : $"{count} UNITS";
@@ -111,11 +103,11 @@ namespace CafePos.AppForm
         {
             try
             {
-                GetId = dataGridView1.CurrentRow.Cells[0].Value.ToString();
+                GetId = Convert.ToInt16(dataGridView1.CurrentRow.Cells[0].Value.ToString());
                 dataGridView1.CurrentRow.Selected = true;
                 textBoxName.Text = dataGridView1.CurrentRow.Cells[2].Value.ToString();
-                buttonSave.Enabled = false;
-                buttonUpdate.Enabled = true;
+                Common.SetButtonName(null, buttonSave, buttonClear);
+
             }
             catch (Exception)
             {
@@ -128,9 +120,12 @@ namespace CafePos.AppForm
         {
             if (MessageBox.Show("Are you sure to delete this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                GetId = dataGridView1.CurrentRow.Cells[0].Value.ToString();
-                if (GetId != null)
-                    GetExecuteNonQuery("Delete");
+                GetId = Convert.ToInt16(dataGridView1.CurrentRow.Cells[0].Value.ToString());
+                if (GetId > 0)
+                {
+                    Common.DeleteRow(SPName, GetId);
+                    Reset();
+                }
             }
         }
 
@@ -138,26 +133,18 @@ namespace CafePos.AppForm
         {
             try
             {
-                var id = StoredProcedure.CreateParameter("@Id", GetId, "int");
+                var id = StoredProcedure.CreateParameter("@Id", GetId.ToString(), "int");
                 var Name = StoredProcedure.CreateParameter("@Name", textBoxName.Text, "string");
                 var Action = StoredProcedure.CreateParameter("@Action", _Action, "string");
-                switch (_Action)
-                {
-                    case "Save":
-                        StoredProcedure.GetExecuteNonQuery("SpTables", Action, Name);
-                        break;
-                    case "Update":
-                        StoredProcedure.GetExecuteNonQuery("SpTables", id, Action, Name);
-                        break;
-                    default:
-                        StoredProcedure.GetExecuteNonQuery("SpTables", id);
-                        break;
-                }
+                if (_Action == "Save")
+                    StoredProcedure.GetExecuteNonQuery("SpTables", Action, Name);
+                else if (_Action == "Update")
+                    StoredProcedure.GetExecuteNonQuery("SpTables", id, Action, Name);
+
                 Reset();
             }
             catch (Exception ex)
             {
-
                 MessageBox.Show("Please select a record to " + _Action, "Warning" + ex.Message);
             }
         }

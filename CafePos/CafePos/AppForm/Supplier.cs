@@ -5,28 +5,29 @@ namespace CafePos.AppForm
 {
     public partial class Supplier : UserControl
     {
-        private string Getid { get; set; }
+        private string SPName { get; set; }
+        private int Id { get; set; }
         public Supplier()
         {
             InitializeComponent();
-            Getid = "";
+            //Getid = "";
         }
 
         private void Supplier_Load(object sender, EventArgs e)
         {
             Common.ConfigureGrid(dataGridView);
             Reset();
-            Common.SetButtonName(buttonSave, buttonUpdate, buttonClear);
+            buttonClear.Location = new Point(1130, 42);
+            SPName = "SPVendor";
         }
 
         private async void Reset()
         {
-            dataGridView.ClearSelection();
-            Getid = string.Empty;
+            Id = 0;
             textBoxSearch.Text = "";
             textBoxName.Text = "";
             PhoneNumbertext.Text = "";
-            buttonUpdate.Enabled = false;
+            //buttonUpdate.Enabled = false;
             buttonSave.Enabled = true;
 
             DataTable dataTable = await Common.GetDataTable("SPVendor");
@@ -35,6 +36,7 @@ namespace CafePos.AppForm
             if (dataGridView.Columns.Contains("Id"))
                 dataGridView.Columns["Id"].Visible = false;
             UpdateCount(dataTable.Rows.Count);
+            Common.SetButtonName(buttonSave, null, buttonClear);
 
         }
         private void GetExecuteNonQuery(string _Action)
@@ -43,15 +45,13 @@ namespace CafePos.AppForm
             {
                 var Name = StoredProcedure.CreateParameter("@name", textBoxName.Text, "string");
                 var Contact = StoredProcedure.CreateParameter("@contact", PhoneNumbertext.Text, "string");
-                var id = StoredProcedure.CreateParameter("@id", Getid, "int");
+                var id = StoredProcedure.CreateParameter("@id", Id.ToString(), "int");
                 var Action = StoredProcedure.CreateParameter("@Action", _Action, "string");
 
                 if (_Action == "Save")
-                    StoredProcedure.GetExecuteNonQuery("SPVendor", Name, Contact, Action);
+                    StoredProcedure.GetExecuteNonQuery(SPName, Name, Contact, Action);
                 else if (_Action == "Update")
-                    StoredProcedure.GetExecuteNonQuery("SPVendor", id, Name, Contact, Action);
-                else if (_Action == "Delete")
-                    StoredProcedure.GetExecuteNonQuery("SPVendor", Action, id);
+                    StoredProcedure.GetExecuteNonQuery(SPName, id, Name, Contact, Action);
 
                 Reset();
             }
@@ -64,7 +64,12 @@ namespace CafePos.AppForm
         private void buttonSave_Click(object sender, EventArgs e)
         {
             if (textBoxName.Text != string.Empty)
-                GetExecuteNonQuery("Save");
+            {
+                if (Id > 0)
+                    GetExecuteNonQuery("Update");
+                else
+                    GetExecuteNonQuery("Save");
+            }
             else
                 MessageBox.Show("Enter supplier Name", "Warning");
         }
@@ -79,32 +84,37 @@ namespace CafePos.AppForm
 
         private void updateToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            dataGridView.CurrentRow.Selected = true;
-            Getid = dataGridView.CurrentRow.Cells[0].Value.ToString();
-            textBoxName.Text = dataGridView.CurrentRow.Cells[2].Value.ToString();
-            PhoneNumbertext.Text = dataGridView.CurrentRow.Cells[3].Value.ToString();
-            buttonSave.Enabled = false;
-            buttonUpdate.Enabled = true;
+            if (MessageBox.Show("Are you sure  to update this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                dataGridView.CurrentRow.Selected = true;
+                Id = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
+                textBoxName.Text = dataGridView.CurrentRow.Cells[2].Value.ToString();
+                PhoneNumbertext.Text = dataGridView.CurrentRow.Cells[3].Value.ToString();
+                Common.SetButtonName(null, buttonSave, buttonClear);
+            }
         }
 
         private void buttonUpdate_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure  to update this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
-            {
-                if (Getid != null && textBoxName.Text != string.Empty)
-                    GetExecuteNonQuery("Update");
-                else
-                    MessageBox.Show("Please enter name or phone number", "Warning");
-            }
+            //if (MessageBox.Show("Are you sure  to update this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            //{
+            //    if (Getid != null && textBoxName.Text != string.Empty)
+            //        GetExecuteNonQuery("Update");
+            //    else
+            //        MessageBox.Show("Please enter name or phone number", "Warning");
+            //}
         }
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure to delete this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                Getid = dataGridView.CurrentRow.Cells[0].Value.ToString();
-                if (Getid != null)
-                    GetExecuteNonQuery("Delete");
+                Id = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
+                if (Id > 0)
+                {
+                    Common.DeleteRow(SPName, Id);
+                    Reset();
+                }
             }
         }
 

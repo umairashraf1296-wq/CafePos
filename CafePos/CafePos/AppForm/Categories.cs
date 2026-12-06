@@ -5,7 +5,7 @@ namespace CafePos.AppForm
 {
     public partial class Categories : UserControl
     {
-        private string Getid { get; set; } = string.Empty;
+        public int Getid { get; set; }
         public string SpName { get; set; }
         public Categories()
         {
@@ -16,12 +16,14 @@ namespace CafePos.AppForm
             SpName = "SpCategories";
             Common.ConfigureGrid(dataGridView);
             Reset();
-            Common.SetButtonName(buttonSave, buttonUpdate, buttonClear);
+            buttonClear.Location = new Point(1130, 42);
+
         }
         private async void Reset()
         {
             try
             {
+                Common.SetButtonName(buttonSave, null, buttonClear);
                 DataTable dataTable = await Common.GetDataTable(SpName);
                 dataGridView.DataSource = dataTable;
 
@@ -30,9 +32,7 @@ namespace CafePos.AppForm
 
                 textBoxName.Text = "";
                 textBoxSearch.Text = "";
-                Getid = "";
-                buttonSave.Enabled = true;
-                buttonUpdate.Enabled = false;
+                Getid = 0;
                 UpdateUnitCount(dataTable.Rows.Count);
             }
             catch (Exception ex)
@@ -49,19 +49,19 @@ namespace CafePos.AppForm
 
         private void buttonSave_Click(object sender, EventArgs e)
         {
-            GetExecuteNonQuery("Save");
+            if (textBoxName.Text != string.Empty)
+            {
+                if (Getid > 0)
+                    GetExecuteNonQuery("Update");
+                else
+                    GetExecuteNonQuery("Save");
+            }
+            else
+                MessageBox.Show("Enter Item Name", "Warning", MessageBoxButtons.OK);
         }
 
-        private void buttonClear_Click(object sender, EventArgs e)
-        {
-            Reset();
-        }
-
-        private void buttonUpdate_Click(object sender, EventArgs e)
-        {
-            GetExecuteNonQuery("Update");
-        }
-
+        private void buttonClear_Click(object sender, EventArgs e)=>Reset();
+        
         private void updateToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -70,11 +70,10 @@ namespace CafePos.AppForm
                     return;
 
                 dataGridView.CurrentRow.Selected = true;
-                dataGridView.CurrentRow.Selected = true;
-                Getid = dataGridView.CurrentRow.Cells[0].Value.ToString();
+                Getid = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
                 textBoxName.Text = dataGridView.CurrentRow.Cells[2].Value.ToString();
-                buttonSave.Enabled = false;
-                buttonUpdate.Enabled = true;
+                Common.SetButtonName(null, buttonSave, buttonClear);
+
             }
             catch (Exception ex)
             {
@@ -87,28 +86,26 @@ namespace CafePos.AppForm
             if (MessageBox.Show("Delete this unit?", "Confirm Delete",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                Getid = dataGridView.CurrentRow.Cells[0].Value.ToString();
-                    GetExecuteNonQuery("Delete");
+                Getid = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
+                if (Getid > 0)
+                {
+                    Common.DeleteRow(SpName, Getid);
+                    Reset();
+                }
             }
         }
         private void GetExecuteNonQuery(string _Action)
         {
             try
             {
-                var id = StoredProcedure.CreateParameter("@id", Getid, "int");
+                var id = StoredProcedure.CreateParameter("@id", Getid.ToString(), "int");
                 var Name = StoredProcedure.CreateParameter("@Name", textBoxName.Text, "string");
                 var Action = StoredProcedure.CreateParameter("@Action", _Action, "string");
-            
+
                 if (_Action == "Save" && textBoxName.Text != string.Empty)
                     StoredProcedure.GetExecuteNonQuery(SpName, Action, Name);
-                
-                if (Getid != null )
-                {            
-                    if (_Action == "Update" && textBoxName.Text != string.Empty)
-                        StoredProcedure.GetExecuteNonQuery(SpName, Action, id, Name);
-                    else if (_Action == "Delete")
-                        StoredProcedure.GetExecuteNonQuery(SpName, Action, id);
-                }
+                else if (_Action == "Update" && textBoxName.Text != string.Empty)
+                    StoredProcedure.GetExecuteNonQuery(SpName, Action, id, Name);
                 Reset();
             }
             catch (Exception ex)
