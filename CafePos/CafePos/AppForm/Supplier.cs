@@ -73,9 +73,9 @@ namespace CafePos.AppForm
             else
                 MessageBox.Show("Enter supplier Name", "Warning");
         }
-        private void UpdateCount(int count)
+        private void UpdateCount(int Count)
         {
-            labelCount.Text = count == 1 ? "1 SUPPLIER" : $"{count} SUPPLIERES";
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
         }
         private void buttonClear_Click(object sender, EventArgs e)
         {

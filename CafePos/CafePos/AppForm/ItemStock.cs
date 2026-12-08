@@ -60,9 +60,9 @@ namespace CafePos.AppForm
             UpdateCount(dataTable.DefaultView.Count);
         }
 
-        private void UpdateCount(int count)
+        private void UpdateCount(int Count)
         {
-            labelCount.Text = count == 1 ? "1 STOCK ITEM" : $"{count} STOCK ITEMS";
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
         }
 
         private void buttonPrint_Click(object sender, EventArgs e)

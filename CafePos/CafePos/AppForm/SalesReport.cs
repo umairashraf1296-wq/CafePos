@@ -68,9 +68,10 @@ namespace CafePos.AppForm
             UpdateSummary(dataTable.DefaultView.Count, total);
         }
 
-        private void UpdateSummary(int count, decimal total)
+        private void UpdateSummary(int Count, decimal total)
         {
-            labelCount.Text = count == 1 ? "1 MONTH" : $"{count} MONTHS";
+            //   labelCount.Text = count == 1 ? "1 MONTH" : $"{count} MONTHS";
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
             label4.Text = total.ToString("N0");
         }
     }

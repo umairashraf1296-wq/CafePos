@@ -48,9 +48,9 @@ namespace CafePosApp.AppForm
             }
         }
 
-        private void UpdateItemCount(int count)
+        private void UpdateItemCount(int Count)
         {
-            labelCount.Text = count == 1 ? "1 ITEM" : $"{count} ITEMS";
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
         }
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)

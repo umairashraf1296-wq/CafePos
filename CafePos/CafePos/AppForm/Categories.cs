@@ -41,9 +41,9 @@ namespace CafePos.AppForm
             }
         }
 
-        private void UpdateUnitCount(int count)
+        private void UpdateUnitCount(int Count)
         {
-            labelCount.Text = count == 1 ? "1 Category" : $"{count} Categories";
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
         }
 
 
@@ -60,8 +60,8 @@ namespace CafePos.AppForm
                 MessageBox.Show("Enter Item Name", "Warning", MessageBoxButtons.OK);
         }
 
-        private void buttonClear_Click(object sender, EventArgs e)=>Reset();
-        
+        private void buttonClear_Click(object sender, EventArgs e) => Reset();
+
         private void updateToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
