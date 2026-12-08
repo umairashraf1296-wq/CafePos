@@ -62,6 +62,10 @@
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
             Column5 = new DataGridViewImageColumn();
+            labelCategories = new Label();
+            labelProducts = new Label();
+            labelOrderDetails = new Label();
+            labelCurrentOrder = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
@@ -73,9 +77,12 @@
             // 
             // listView1
             // 
-            listView1.Location = new Point(3, 3);
+            listView1.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            listView1.BackColor = Color.White;
+            listView1.BorderStyle = BorderStyle.FixedSingle;
+            listView1.Location = new Point(24, 44);
             listView1.Name = "listView1";
-            listView1.Size = new Size(820, 303);
+            listView1.Size = new Size(820, 300);
             listView1.TabIndex = 0;
             listView1.UseCompatibleStateImageBehavior = false;
             listView1.SelectedIndexChanged += listView1_SelectedIndexChanged;
@@ -84,12 +91,12 @@
             // 
             dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
-            dataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView.BackgroundColor = Color.White;
             dataGridView.BorderStyle = BorderStyle.None;
             dataGridView.ColumnHeadersHeight = 42;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView.Location = new Point(829, 3);
+            dataGridView.Location = new Point(860, 44);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.ReadOnly = true;
@@ -97,7 +104,7 @@
             dataGridView.RowHeadersWidth = 51;
             dataGridView.RowTemplate.Height = 38;
             dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView.Size = new Size(734, 303);
+            dataGridView.Size = new Size(682, 300);
             dataGridView.TabIndex = 4;
             // 
             // contextMenuStrip1
@@ -109,7 +116,9 @@
             // 
             // panel1
             // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel1.BackColor = Color.White;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(pictureBox4);
             panel1.Controls.Add(pictureBox3);
             panel1.Controls.Add(pictureBox2);
@@ -131,9 +140,9 @@
             panel1.Controls.Add(label1);
             panel1.Controls.Add(price);
             panel1.Controls.Add(Quality);
-            panel1.Location = new Point(3, 312);
+            panel1.Location = new Point(24, 376);
             panel1.Name = "panel1";
-            panel1.Size = new Size(820, 494);
+            panel1.Size = new Size(820, 423);
             panel1.TabIndex = 5;
             panel1.Paint += panel1_Paint;
             // 
@@ -200,20 +209,23 @@
             // 
             // textBoxdisper
             // 
-            textBoxdisper.Font = new Font("Microsoft Sans Serif", 12F);
+            textBoxdisper.BackColor = Color.White;
+            textBoxdisper.BorderStyle = BorderStyle.FixedSingle;
+            textBoxdisper.Font = new Font("Segoe UI", 10F);
+            textBoxdisper.ForeColor = Color.FromArgb(17, 24, 39);
             textBoxdisper.Location = new Point(570, 159);
             textBoxdisper.Margin = new Padding(3, 4, 3, 4);
             textBoxdisper.Name = "textBoxdisper";
             textBoxdisper.Size = new Size(111, 30);
             textBoxdisper.TabIndex = 102;
             textBoxdisper.Text = "0";
-            textBoxdisper.TextAlign = HorizontalAlignment.Center;
+            textBoxdisper.TextAlign = HorizontalAlignment.Right;
             // 
             // label17
             // 
             label17.AutoSize = true;
-            label17.Font = new Font("Microsoft YaHei UI", 11.25F, FontStyle.Bold);
-            label17.ForeColor = Color.Black;
+            label17.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label17.ForeColor = Color.FromArgb(75, 85, 99);
             label17.Location = new Point(457, 159);
             label17.Name = "label17";
             label17.Size = new Size(80, 26);
@@ -234,8 +246,8 @@
             // label11
             // 
             label11.AutoSize = true;
-            label11.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label11.ForeColor = Color.Green;
+            label11.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label11.ForeColor = Color.FromArgb(75, 85, 99);
             label11.Location = new Point(433, 222);
             label11.Name = "label11";
             label11.Size = new Size(152, 28);
@@ -244,33 +256,52 @@
             // 
             // button16
             // 
-            button16.FlatStyle = FlatStyle.Popup;
-            button16.Font = new Font("Microsoft Sans Serif", 12F);
-            button16.Location = new Point(272, 97);
+            button16.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            button16.BackColor = Color.FromArgb(229, 231, 235);
+            button16.Cursor = Cursors.Hand;
+            button16.FlatAppearance.BorderSize = 0;
+            button16.FlatStyle = FlatStyle.Flat;
+            button16.ForeColor = Color.FromArgb(55, 65, 81);
+            button16.Location = new Point(282, 97);
             button16.Margin = new Padding(3, 4, 3, 4);
             button16.Name = "button16";
             button16.Size = new Size(112, 33);
             button16.TabIndex = 97;
             button16.Text = "NEW";
-            button16.UseVisualStyleBackColor = true;
+            button16.UseVisualStyleBackColor = false;
             // 
             // comboBox3
             // 
-            comboBox3.Font = new Font("Microsoft Sans Serif", 12F);
+            comboBox3.BackColor = Color.White;
+            comboBox3.Cursor = Cursors.Hand;
+            comboBox3.DropDownHeight = 240;
+            comboBox3.FlatStyle = FlatStyle.Flat;
+            comboBox3.Font = new Font("Segoe UI", 10F);
+            comboBox3.ForeColor = Color.FromArgb(17, 24, 39);
             comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(94, 97);
+            comboBox3.IntegralHeight = false;
+            comboBox3.Location = new Point(110, 97);
             comboBox3.Margin = new Padding(3, 4, 3, 4);
+            comboBox3.MaxDropDownItems = 8;
             comboBox3.Name = "comboBox3";
             comboBox3.Size = new Size(162, 33);
             comboBox3.TabIndex = 96;
             // 
             // comboBox2
             // 
-            comboBox2.Font = new Font("Microsoft Sans Serif", 11.25F);
+            comboBox2.BackColor = Color.White;
+            comboBox2.Cursor = Cursors.Hand;
+            comboBox2.DropDownHeight = 240;
+            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox2.FlatStyle = FlatStyle.Flat;
+            comboBox2.Font = new Font("Segoe UI", 10F);
+            comboBox2.ForeColor = Color.FromArgb(17, 24, 39);
             comboBox2.FormattingEnabled = true;
+            comboBox2.IntegralHeight = false;
             comboBox2.Items.AddRange(new object[] { "Dining", "Delivery", "Takeaway" });
-            comboBox2.Location = new Point(142, 222);
+            comboBox2.Location = new Point(150, 222);
             comboBox2.Margin = new Padding(3, 4, 3, 4);
+            comboBox2.MaxDropDownItems = 8;
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(283, 32);
             comboBox2.TabIndex = 95;
@@ -278,9 +309,9 @@
             // label10
             // 
             label10.AutoSize = true;
-            label10.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label10.ForeColor = Color.Green;
-            label10.Location = new Point(3, 222);
+            label10.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label10.ForeColor = Color.FromArgb(75, 85, 99);
+            label10.Location = new Point(16, 222);
             label10.Name = "label10";
             label10.Size = new Size(128, 28);
             label10.TabIndex = 94;
@@ -288,10 +319,17 @@
             // 
             // comboBox1
             // 
-            comboBox1.Font = new Font("Microsoft Sans Serif", 11.25F);
+            comboBox1.BackColor = Color.White;
+            comboBox1.Cursor = Cursors.Hand;
+            comboBox1.DropDownHeight = 240;
+            comboBox1.FlatStyle = FlatStyle.Flat;
+            comboBox1.Font = new Font("Segoe UI", 10F);
+            comboBox1.ForeColor = Color.FromArgb(17, 24, 39);
             comboBox1.FormattingEnabled = true;
+            comboBox1.IntegralHeight = false;
             comboBox1.Location = new Point(142, 159);
             comboBox1.Margin = new Padding(3, 4, 3, 4);
+            comboBox1.MaxDropDownItems = 8;
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(283, 32);
             comboBox1.TabIndex = 93;
@@ -299,9 +337,9 @@
             // label12
             // 
             label12.AutoSize = true;
-            label12.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label12.ForeColor = Color.Green;
-            label12.Location = new Point(3, 159);
+            label12.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label12.ForeColor = Color.FromArgb(75, 85, 99);
+            label12.Location = new Point(16, 159);
             label12.Name = "label12";
             label12.Size = new Size(117, 28);
             label12.TabIndex = 92;
@@ -310,9 +348,9 @@
             // label9
             // 
             label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            label9.ForeColor = Color.Red;
-            label9.Location = new Point(0, 97);
+            label9.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label9.ForeColor = Color.FromArgb(75, 85, 99);
+            label9.Location = new Point(16, 97);
             label9.Name = "label9";
             label9.Size = new Size(88, 28);
             label9.TabIndex = 91;
@@ -320,22 +358,29 @@
             // 
             // button13
             // 
-            button13.FlatStyle = FlatStyle.Popup;
-            button13.Font = new Font("Microsoft Sans Serif", 12F);
+            button13.BackColor = Color.FromArgb(37, 99, 235);
+            button13.Cursor = Cursors.Hand;
+            button13.FlatAppearance.BorderSize = 0;
+            button13.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+            button13.FlatAppearance.MouseOverBackColor = Color.FromArgb(59, 130, 246);
+            button13.FlatStyle = FlatStyle.Flat;
+            button13.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            button13.ForeColor = Color.White;
             button13.Location = new Point(496, 48);
             button13.Margin = new Padding(3, 4, 3, 4);
             button13.Name = "button13";
             button13.Size = new Size(73, 33);
             button13.TabIndex = 90;
             button13.Text = "ADD";
-            button13.UseVisualStyleBackColor = true;
+            button13.UseVisualStyleBackColor = false;
             button13.Click += button13_Click;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Microsoft YaHei UI", 11.25F, FontStyle.Bold);
-            label2.Location = new Point(306, 15);
+            label2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label2.ForeColor = Color.FromArgb(75, 85, 99);
+            label2.Location = new Point(317, 15);
             label2.Name = "label2";
             label2.Size = new Size(47, 26);
             label2.TabIndex = 89;
@@ -344,8 +389,9 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Microsoft YaHei UI", 11.25F, FontStyle.Bold);
-            label1.Location = new Point(1, 15);
+            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            label1.ForeColor = Color.FromArgb(75, 85, 99);
+            label1.Location = new Point(16, 15);
             label1.Name = "label1";
             label1.Size = new Size(99, 26);
             label1.TabIndex = 88;
@@ -353,17 +399,23 @@
             // 
             // price
             // 
-            price.Font = new Font("Microsoft Sans Serif", 14.25F);
-            price.Location = new Point(1, 48);
+            price.BackColor = Color.White;
+            price.BorderStyle = BorderStyle.FixedSingle;
+            price.Font = new Font("Segoe UI", 11F);
+            price.ForeColor = Color.FromArgb(17, 24, 39);
+            price.Location = new Point(16, 48);
             price.Margin = new Padding(3, 4, 3, 4);
             price.Name = "price";
-            price.Size = new Size(303, 34);
+            price.Size = new Size(288, 34);
             price.TabIndex = 87;
             price.TextAlign = HorizontalAlignment.Center;
             // 
             // Quality
             // 
-            Quality.Font = new Font("Microsoft Sans Serif", 14.25F);
+            Quality.BackColor = Color.White;
+            Quality.BorderStyle = BorderStyle.FixedSingle;
+            Quality.Font = new Font("Segoe UI", 11F);
+            Quality.ForeColor = Color.FromArgb(17, 24, 39);
             Quality.Location = new Point(312, 48);
             Quality.Margin = new Padding(3, 4, 3, 4);
             Quality.Name = "Quality";
@@ -385,13 +437,16 @@
             dataGridView2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView2.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5 });
-            dataGridView2.Location = new Point(829, 313);
+            dataGridView2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridView2.BackgroundColor = Color.White;
+            dataGridView2.BorderStyle = BorderStyle.None;
+            dataGridView2.Location = new Point(860, 376);
             dataGridView2.Margin = new Padding(3, 4, 3, 4);
             dataGridView2.Name = "dataGridView2";
             dataGridView2.RowHeadersWidth = 51;
             dataGridView2.RowTemplate.Height = 32;
             dataGridView2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView2.Size = new Size(734, 507);
+            dataGridView2.Size = new Size(682, 423);
             dataGridView2.TabIndex = 46;
             dataGridView2.CellContentClick += dataGridView2_CellContentClick;
             // 
@@ -439,6 +494,11 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(243, 244, 246);
+            Controls.Add(labelCategories);
+            Controls.Add(labelProducts);
+            Controls.Add(labelOrderDetails);
+            Controls.Add(labelCurrentOrder);
             Controls.Add(dataGridView2);
             Controls.Add(panel1);
             Controls.Add(dataGridView);
@@ -446,6 +506,38 @@
             Name = "Invoice";
             Size = new Size(1566, 823);
             Load += Invoice_Load;
+            labelCategories.AutoSize = true;
+            labelCategories.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            labelCategories.ForeColor = Color.FromArgb(107, 114, 128);
+            labelCategories.Location = new Point(24, 14);
+            labelCategories.Name = "labelCategories";
+            labelCategories.Size = new Size(86, 20);
+            labelCategories.TabIndex = 47;
+            labelCategories.Text = "CATEGORIES";
+            labelProducts.AutoSize = true;
+            labelProducts.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            labelProducts.ForeColor = Color.FromArgb(107, 114, 128);
+            labelProducts.Location = new Point(860, 14);
+            labelProducts.Name = "labelProducts";
+            labelProducts.Size = new Size(71, 20);
+            labelProducts.TabIndex = 48;
+            labelProducts.Text = "PRODUCTS";
+            labelOrderDetails.AutoSize = true;
+            labelOrderDetails.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            labelOrderDetails.ForeColor = Color.FromArgb(107, 114, 128);
+            labelOrderDetails.Location = new Point(24, 346);
+            labelOrderDetails.Name = "labelOrderDetails";
+            labelOrderDetails.Size = new Size(105, 20);
+            labelOrderDetails.TabIndex = 49;
+            labelOrderDetails.Text = "ORDER DETAILS";
+            labelCurrentOrder.AutoSize = true;
+            labelCurrentOrder.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            labelCurrentOrder.ForeColor = Color.FromArgb(107, 114, 128);
+            labelCurrentOrder.Location = new Point(860, 346);
+            labelCurrentOrder.Name = "labelCurrentOrder";
+            labelCurrentOrder.Size = new Size(107, 20);
+            labelCurrentOrder.TabIndex = 50;
+            labelCurrentOrder.Text = "CURRENT ORDER";
             ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -469,6 +561,10 @@
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewImageColumn Column5;
+        private Label labelCategories;
+        private Label labelProducts;
+        private Label labelOrderDetails;
+        private Label labelCurrentOrder;
         private Button button13;
         private Label label2;
         private Label label1;

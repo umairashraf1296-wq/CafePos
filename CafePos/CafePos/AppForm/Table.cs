@@ -28,35 +28,27 @@ namespace CafePos.AppForm
             if (dataGridView1.Columns.Contains("Id"))
                 dataGridView1.Columns["Id"].Visible = false;
 
-            dataGridView1.ClearSelection();
-
             GetId = 0;
             textBoxName.Text = "";
             textBoxSearch.Text = "";
-
-            UpdateCount(dataTable.Rows.Count);
-
+            UpdateCount(dataTable.DefaultView.Count);
         }
 
         private void buttonSave_Click(object sender, EventArgs e)
         {
             if (textBoxName.Text != string.Empty)
             {
-                if (GetId > 0) 
+                if (GetId > 0)
                     GetExecuteNonQuery("Update");
                 else
-                GetExecuteNonQuery("Save");
+                    GetExecuteNonQuery("Save");
             }
             else
                 MessageBox.Show("Enter Table Name", "Warning", MessageBoxButtons.OK);
         }
 
-        private void buttonClear_Click(object sender, EventArgs e)=>Reset();
+        private void buttonClear_Click(object sender, EventArgs e) => Reset();
 
-        private void UpdateCount(int count)
-        {
-            labelCount.Text = count == 1 ? "1 UNIT" : $"{count} UNITS";
-        }
 
         private void textBoxSearch_TextChanged(object sender, EventArgs e)
         {
@@ -82,11 +74,12 @@ namespace CafePos.AppForm
                     : string.Join(" OR ", nameColumns.Select(column =>
                         $"CONVERT([{column}], 'System.String') LIKE '%{searchText}%'"));
             }
-
             UpdateCount(dataTable.DefaultView.Count);
-
         }
-
+        private void UpdateCount(int Count)
+        {
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
+        }
         private void buttonUpdate_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Are you sure  to update this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
@@ -118,14 +111,11 @@ namespace CafePos.AppForm
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure to delete this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            GetId = Convert.ToInt16(dataGridView1.CurrentRow.Cells[0].Value.ToString());
+            if (GetId > 0)
             {
-                GetId = Convert.ToInt16(dataGridView1.CurrentRow.Cells[0].Value.ToString());
-                if (GetId > 0)
-                {
-                    Common.DeleteRow(SPName, GetId);
-                    Reset();
-                }
+                Common.DeleteRow(SPName, GetId);
+                Reset();
             }
         }
 

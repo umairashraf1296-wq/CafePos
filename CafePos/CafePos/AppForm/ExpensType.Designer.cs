@@ -31,7 +31,6 @@
             components = new System.ComponentModel.Container();
             panelForm = new Panel();
             button1 = new Button();
-            button2 = new Button();
             button3 = new Button();
             labelName = new Label();
             textBoxName = new TextBox();
@@ -60,7 +59,6 @@
             panelForm.BackColor = Color.White;
             panelForm.BorderStyle = BorderStyle.FixedSingle;
             panelForm.Controls.Add(button1);
-            panelForm.Controls.Add(button2);
             panelForm.Controls.Add(button3);
             panelForm.Controls.Add(labelName);
             panelForm.Controls.Add(textBoxName);
@@ -89,23 +87,6 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
-            // button2
-            // 
-            button2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button2.BackColor = Color.FromArgb(37, 99, 235);
-            button2.Enabled = false;
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(957, 40);
-            button2.Name = "button2";
-            button2.Size = new Size(130, 38);
-            button2.TabIndex = 5;
-            button2.Text = "UPDATE";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
-            // 
             // button3
             // 
             button3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -114,7 +95,7 @@
             button3.FlatStyle = FlatStyle.Flat;
             button3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             button3.ForeColor = Color.FromArgb(55, 65, 81);
-            button3.Location = new Point(1097, 40);
+            button3.Location = new Point(968, 40);
             button3.Name = "button3";
             button3.Size = new Size(130, 38);
             button3.TabIndex = 6;
@@ -330,7 +311,6 @@
         private Button buttonUpdate;
         private Button buttonClear;
         private Button button1;
-        private Button button2;
         private Button button3;
         private Panel panelGrid;
         private Label labelUnits;

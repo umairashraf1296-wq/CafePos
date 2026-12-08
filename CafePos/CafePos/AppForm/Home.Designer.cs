@@ -52,6 +52,7 @@ namespace CafePos.AppForm
             pURCHASEORDERSToolStripMenuItem = new ToolStripMenuItem();
             pURCHASEORDERLISTToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem5 = new ToolStripMenuItem();
+            pAYMENTMODEToolStripMenuItem = new ToolStripMenuItem();
             eXPENSTypeToolStripMenuItem = new ToolStripMenuItem();
             eXPENSESToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripMenuItem();
@@ -61,7 +62,6 @@ namespace CafePos.AppForm
             sUPPLIERSToolStripMenuItem = new ToolStripMenuItem();
             vENDORBALANCEToolStripMenuItem = new ToolStripMenuItem();
             vENDORLEDGERToolStripMenuItem = new ToolStripMenuItem();
-            nEWVENDORSToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem4 = new ToolStripMenuItem();
             addToolStripMenuItem = new ToolStripMenuItem();
             eXITToolStripMenuItem = new ToolStripMenuItem();
@@ -72,7 +72,6 @@ namespace CafePos.AppForm
             panelHeader = new Panel();
             labelSubtitle = new Label();
             labelTitle = new Label();
-            pAYMENTMODEToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             panelHeader.SuspendLayout();
             SuspendLayout();
@@ -284,6 +283,13 @@ namespace CafePos.AppForm
             toolStripMenuItem5.Size = new Size(262, 38);
             toolStripMenuItem5.Text = "PURCHASE SUMMERY";
             // 
+            // pAYMENTMODEToolStripMenuItem
+            // 
+            pAYMENTMODEToolStripMenuItem.Name = "pAYMENTMODEToolStripMenuItem";
+            pAYMENTMODEToolStripMenuItem.Size = new Size(262, 38);
+            pAYMENTMODEToolStripMenuItem.Text = "PAYMENT MODE";
+            pAYMENTMODEToolStripMenuItem.Click += pAYMENTMODEToolStripMenuItem_Click;
+            // 
             // eXPENSTypeToolStripMenuItem
             // 
             eXPENSTypeToolStripMenuItem.Name = "eXPENSTypeToolStripMenuItem";
@@ -331,7 +337,7 @@ namespace CafePos.AppForm
             // 
             // toolStripMenuItem3
             // 
-            toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { sUPPLIERSToolStripMenuItem, vENDORBALANCEToolStripMenuItem, vENDORLEDGERToolStripMenuItem, nEWVENDORSToolStripMenuItem });
+            toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { sUPPLIERSToolStripMenuItem, vENDORBALANCEToolStripMenuItem, vENDORLEDGERToolStripMenuItem });
             toolStripMenuItem3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
             toolStripMenuItem3.Image = (Image)resources.GetObject("toolStripMenuItem3.Image");
             toolStripMenuItem3.ImageScaling = ToolStripItemImageScaling.None;
@@ -344,7 +350,7 @@ namespace CafePos.AppForm
             sUPPLIERSToolStripMenuItem.Image = (Image)resources.GetObject("sUPPLIERSToolStripMenuItem.Image");
             sUPPLIERSToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             sUPPLIERSToolStripMenuItem.Name = "sUPPLIERSToolStripMenuItem";
-            sUPPLIERSToolStripMenuItem.Size = new Size(234, 38);
+            sUPPLIERSToolStripMenuItem.Size = new Size(236, 38);
             sUPPLIERSToolStripMenuItem.Text = "NEW VENDORS";
             sUPPLIERSToolStripMenuItem.Click += sUPPLIERSToolStripMenuItem_Click;
             // 
@@ -353,7 +359,7 @@ namespace CafePos.AppForm
             vENDORBALANCEToolStripMenuItem.Image = (Image)resources.GetObject("vENDORBALANCEToolStripMenuItem.Image");
             vENDORBALANCEToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             vENDORBALANCEToolStripMenuItem.Name = "vENDORBALANCEToolStripMenuItem";
-            vENDORBALANCEToolStripMenuItem.Size = new Size(234, 38);
+            vENDORBALANCEToolStripMenuItem.Size = new Size(236, 38);
             vENDORBALANCEToolStripMenuItem.Text = "VENDOR BALANCE";
             vENDORBALANCEToolStripMenuItem.Click += vENDORBALANCEToolStripMenuItem_Click;
             // 
@@ -362,15 +368,9 @@ namespace CafePos.AppForm
             vENDORLEDGERToolStripMenuItem.Image = (Image)resources.GetObject("vENDORLEDGERToolStripMenuItem.Image");
             vENDORLEDGERToolStripMenuItem.ImageScaling = ToolStripItemImageScaling.None;
             vENDORLEDGERToolStripMenuItem.Name = "vENDORLEDGERToolStripMenuItem";
-            vENDORLEDGERToolStripMenuItem.Size = new Size(234, 38);
+            vENDORLEDGERToolStripMenuItem.Size = new Size(236, 38);
             vENDORLEDGERToolStripMenuItem.Text = "VENDOR LEDGER";
             vENDORLEDGERToolStripMenuItem.Click += vENDORLEDGERToolStripMenuItem_Click;
-            // 
-            // nEWVENDORSToolStripMenuItem
-            // 
-            nEWVENDORSToolStripMenuItem.Name = "nEWVENDORSToolStripMenuItem";
-            nEWVENDORSToolStripMenuItem.Size = new Size(234, 38);
-            nEWVENDORSToolStripMenuItem.Text = "NEW VENDORS";
             // 
             // toolStripMenuItem4
             // 
@@ -469,13 +469,6 @@ namespace CafePos.AppForm
             labelTitle.TabIndex = 0;
             labelTitle.Text = "Items (Menu)";
             // 
-            // pAYMENTMODEToolStripMenuItem
-            // 
-            pAYMENTMODEToolStripMenuItem.Name = "pAYMENTMODEToolStripMenuItem";
-            pAYMENTMODEToolStripMenuItem.Size = new Size(262, 38);
-            pAYMENTMODEToolStripMenuItem.Text = "PAYMENT MODE";
-            pAYMENTMODEToolStripMenuItem.Click += pAYMENTMODEToolStripMenuItem_Click;
-            // 
             // Home
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -542,7 +535,6 @@ namespace CafePos.AppForm
         private Label labelTitle;
         private Label labelSubtitle;
         private ToolStripMenuItem eXPENSTypeToolStripMenuItem;
-        private ToolStripMenuItem nEWVENDORSToolStripMenuItem;
         private ToolStripMenuItem pAYMENTMODEToolStripMenuItem;
     }
 }

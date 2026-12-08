@@ -81,19 +81,24 @@ namespace CafePos.Models
                 MessageBox.Show(ex.Message);
             }
         }
+        public static void setfillComboBox(ComboBox ComboBox) =>
+                  ComboBox.Font = new Font("Microsoft Sans Serif", 11.25F);
+
         public static void DeleteRow(string StoredProcedureName, int Id)
         {
             try
             {
-                var id = StoredProcedure.CreateParameter("@id", Id.ToString(), "int");
-                var Action = StoredProcedure.CreateParameter("@Action", "Delete", "string");
-                StoredProcedure.GetExecuteNonQuery(StoredProcedureName, Action, id);
+                if (MessageBox.Show("Are you sure to delete this record?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    var id = StoredProcedure.CreateParameter("@id", Id.ToString(), "int");
+                    var Action = StoredProcedure.CreateParameter("@Action", "Delete", "string");
+                    StoredProcedure.GetExecuteNonQuery(StoredProcedureName, Action, id);
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
         }
-
     }
 }

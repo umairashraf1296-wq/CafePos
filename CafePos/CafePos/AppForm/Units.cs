@@ -33,8 +33,7 @@ namespace CafePos.AppForm
 
             if (dataGridViewUnits.Columns.Contains("Id"))
                 dataGridViewUnits.Columns["Id"].Visible = false;
-
-            UpdateCount(dataTable.Rows.Count);
+            UpdateCount(dataTable.DefaultView.Count);
         }
 
         private void buttonSave_Click(object sender, EventArgs e)
@@ -78,15 +77,12 @@ namespace CafePos.AppForm
                     : string.Join(" OR ", nameColumns.Select(column =>
                         $"CONVERT([{column}], 'System.String') LIKE '%{searchText}%'"));
             }
-
             UpdateCount(dataTable.DefaultView.Count);
         }
-
-        private void UpdateCount(int count)
+        private void UpdateCount(int Count)
         {
-            labelCount.Text = count == 1 ? "1 UNIT" : $"{count} UNITS";
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
         }
-
         private void updateToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
@@ -94,7 +90,6 @@ namespace CafePos.AppForm
                 if (dataGridViewUnits.CurrentRow == null)
                     return;
 
-                dataGridViewUnits.CurrentRow.Selected = true;
                 dataGridViewUnits.CurrentRow.Selected = true;
                 Getid = Convert.ToInt32(dataGridViewUnits.CurrentRow.Cells[0].Value.ToString());
                 textBoxName.Text = dataGridViewUnits.CurrentRow.Cells[2].Value.ToString();
@@ -110,18 +105,14 @@ namespace CafePos.AppForm
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Delete this unit?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-            {
 
-                Getid = Convert.ToInt16(dataGridViewUnits.CurrentRow.Cells[0].Value.ToString());
-                if (Getid > 0)
-                {
-                    Common.DeleteRow("SpUnits", Getid);
-                    Reset();
-                }
+            Getid = Convert.ToInt16(dataGridViewUnits.CurrentRow.Cells[0].Value.ToString());
+            if (Getid > 0)
+            {
+                Common.DeleteRow("SpUnits", Getid);
+                Reset();
             }
         }
-
         private void GetExecuteNonQuery(string _Action)
         {
             try

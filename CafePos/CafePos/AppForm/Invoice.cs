@@ -58,17 +58,19 @@ namespace CafePos.AppForm
                         }
                         mybutton.Height = 55;
                         mybutton.Width = 145;
-                        mybutton.FlatStyle = FlatStyle.Popup;
-
-                        mybutton.BackColor = Color.OrangeRed;
+                        mybutton.FlatStyle = FlatStyle.Flat;
+                        mybutton.FlatAppearance.BorderSize = 0;
+                        mybutton.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
+                        mybutton.FlatAppearance.MouseOverBackColor = Color.FromArgb(59, 130, 246);
+                        mybutton.Cursor = Cursors.Hand;
+                        mybutton.BackColor = Color.FromArgb(37, 99, 235);
                         mybutton.ForeColor = Color.White;
+                        mybutton.UseVisualStyleBackColor = false;
 
                         mybutton.Text = reader["Name"].ToString();
                         mybutton.Name = reader["Name"].ToString();
-                        mybutton.Font = new Font("Arial Narrow", 12);
-                        mybutton.Font = new Font(mybutton.Font, FontStyle.Bold);
+                        mybutton.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
 
-                        Controls.Add(mybutton);
                         this.listView1.Controls.Add(mybutton);
                         Count++;
                         mybutton.Click += new EventHandler(mybutton_Click);

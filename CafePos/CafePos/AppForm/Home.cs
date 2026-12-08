@@ -337,8 +337,10 @@ namespace CafePos.AppForm
 
         private void sALESSUMMERYToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            //SalesSummery ss = new SalesSummery();
-            //ss.Show();
+            this.labelTitle.Text = "Sales Summary"; 
+            this.labelSubtitle.Text = "View sales summary and their details";
+            SalesSummery i = new SalesSummery();
+            addUserControl(i);
         }
 
         private void cLOSEToolStripMenuItem_Click(object sender, EventArgs e)
@@ -445,8 +447,12 @@ namespace CafePos.AppForm
 
         private void vENDORLEDGERToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            SupplierLedger sl = new SupplierLedger();
-            sl.Show();
+            this.labelTitle.Text = "Supplier Ledger";
+            this.labelSubtitle.Text = "View supplier ledger and their details";
+            SupplierLedgerControl i = new SupplierLedgerControl();
+            addUserControl(i);
+            //SupplierLedger sl = new SupplierLedger();
+            //sl.Show();
         }
 
         private void pURCHASEORDERLISTToolStripMenuItem_Click(object sender, EventArgs e)
@@ -463,7 +469,10 @@ namespace CafePos.AppForm
         }
         private void toolStripMenuItem8_Click_1(object sender, EventArgs e)
         {
-            //DailyInvoiceReport dir = new DailyInvoiceReport();
+            this.labelTitle.Text = "Daily Invoice Report";
+            this.labelSubtitle.Text = "View daily invoice report and their details";    
+            DailyInvoiceReport i = new DailyInvoiceReport();
+            addUserControl(i);
             //dir.Show();
         }
 

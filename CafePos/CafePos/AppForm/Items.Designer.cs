@@ -36,6 +36,7 @@
             dataGridView = new DataGridView();
             contextMenuStrip2 = new ContextMenuStrip(components);
             editToolStripMenuItem = new ToolStripMenuItem();
+            deleteToolStripMenuItem = new ToolStripMenuItem();
             textBoxSearch = new TextBox();
             groupBox2 = new GroupBox();
             button1 = new Button();
@@ -97,7 +98,7 @@
             labelCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             labelCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             labelCount.ForeColor = Color.FromArgb(107, 114, 128);
-            labelCount.Location = new Point(1779, 20);
+            labelCount.Location = new Point(430, 20);
             labelCount.Name = "labelCount";
             labelCount.Size = new Size(165, 24);
             labelCount.TabIndex = 1;
@@ -128,9 +129,9 @@
             // contextMenuStrip2
             // 
             contextMenuStrip2.ImageScalingSize = new Size(20, 20);
-            contextMenuStrip2.Items.AddRange(new ToolStripItem[] { editToolStripMenuItem });
+            contextMenuStrip2.Items.AddRange(new ToolStripItem[] { editToolStripMenuItem, deleteToolStripMenuItem });
             contextMenuStrip2.Name = "contextMenuStrip2";
-            contextMenuStrip2.Size = new Size(105, 28);
+            contextMenuStrip2.Size = new Size(123, 52);
             // 
             // editToolStripMenuItem
             // 
@@ -139,15 +140,23 @@
             editToolStripMenuItem.Text = "Edit";
             editToolStripMenuItem.Click += editToolStripMenuItem_Click;
             // 
+            // deleteToolStripMenuItem
+            // 
+            deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            deleteToolStripMenuItem.Size = new Size(122, 24);
+            deleteToolStripMenuItem.Text = "Delete";
+            deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
+            // 
             // textBoxSearch
             // 
             textBoxSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             textBoxSearch.BorderStyle = BorderStyle.FixedSingle;
             textBoxSearch.Font = new Font("Segoe UI", 10F);
-            textBoxSearch.Location = new Point(1949, 16);
+            textBoxSearch.Location = new Point(645, 16);
             textBoxSearch.Name = "textBoxSearch";
             textBoxSearch.Size = new Size(205, 30);
             textBoxSearch.TabIndex = 2;
+            textBoxSearch.TextChanged += textBoxSearch_TextChanged;
             // 
             // groupBox2
             // 
@@ -173,7 +182,10 @@
             // button1
             // 
             button1.BackColor = Color.FromArgb(22, 163, 74);
-            button1.FlatStyle = FlatStyle.System;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            button1.ForeColor = Color.White;
             button1.Location = new Point(407, 159);
             button1.Margin = new Padding(3, 4, 3, 4);
             button1.Name = "button1";
@@ -380,6 +392,12 @@
             button2.TabIndex = 23;
             button2.Text = "Save";
             button2.UseVisualStyleBackColor = true;
+            button2.BackColor = Color.FromArgb(22, 163, 74);
+            button2.FlatAppearance.BorderSize = 0;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            button2.ForeColor = Color.White;
+            button2.Click += button2_Click;
             // 
             // button3
             // 
@@ -391,12 +409,19 @@
             button3.TabIndex = 24;
             button3.Text = "Update";
             button3.UseVisualStyleBackColor = true;
+            button3.BackColor = Color.FromArgb(37, 99, 235);
+            button3.FlatAppearance.BorderSize = 0;
+            button3.FlatStyle = FlatStyle.Flat;
+            button3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            button3.ForeColor = Color.White;
+            button3.Enabled = false;
+            button3.Click += button3_Click;
             // 
             // Items
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.Control;
+            BackColor = Color.FromArgb(243, 244, 246);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(groupBox1);
@@ -446,6 +471,7 @@
         private TextBox textBox1;
         private ContextMenuStrip contextMenuStrip2;
         private ToolStripMenuItem editToolStripMenuItem;
+        private ToolStripMenuItem deleteToolStripMenuItem;
         private Button button2;
         private Button button3;
     }

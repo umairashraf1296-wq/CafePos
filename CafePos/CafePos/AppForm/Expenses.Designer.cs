@@ -31,6 +31,7 @@
             components = new System.ComponentModel.Container();
             panelContent = new Panel();
             panelForm = new Panel();
+            label5 = new Label();
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
@@ -41,7 +42,6 @@
             textBox1 = new TextBox();
             comboBox1 = new ComboBox();
             buttonSave = new Button();
-            buttonUpdate = new Button();
             buttonClear = new Button();
             panelGrid = new Panel();
             labelList = new Label();
@@ -75,6 +75,7 @@
             panelForm.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panelForm.BackColor = Color.White;
             panelForm.BorderStyle = BorderStyle.FixedSingle;
+            panelForm.Controls.Add(label5);
             panelForm.Controls.Add(label4);
             panelForm.Controls.Add(label3);
             panelForm.Controls.Add(label2);
@@ -85,13 +86,21 @@
             panelForm.Controls.Add(textBox1);
             panelForm.Controls.Add(comboBox1);
             panelForm.Controls.Add(buttonSave);
-            panelForm.Controls.Add(buttonUpdate);
             panelForm.Controls.Add(buttonClear);
             panelForm.Location = new Point(24, 24);
             panelForm.Name = "panelForm";
             panelForm.Size = new Size(1518, 116);
             panelForm.TabIndex = 0;
             panelForm.Paint += panelForm_Paint;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(31, 84);
+            label5.Name = "label5";
+            label5.Size = new Size(85, 20);
+            label5.TabIndex = 13;
+            label5.Text = "Description";
             // 
             // label4
             // 
@@ -181,22 +190,7 @@
             buttonSave.TabIndex = 1;
             buttonSave.Text = "ADD UNIT";
             buttonSave.UseVisualStyleBackColor = false;
-            // 
-            // buttonUpdate
-            // 
-            buttonUpdate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            buttonUpdate.BackColor = Color.FromArgb(37, 99, 235);
-            buttonUpdate.Enabled = false;
-            buttonUpdate.FlatAppearance.BorderSize = 0;
-            buttonUpdate.FlatStyle = FlatStyle.Flat;
-            buttonUpdate.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            buttonUpdate.ForeColor = Color.White;
-            buttonUpdate.Location = new Point(1130, 25);
-            buttonUpdate.Name = "buttonUpdate";
-            buttonUpdate.Size = new Size(130, 38);
-            buttonUpdate.TabIndex = 2;
-            buttonUpdate.Text = "UPDATE";
-            buttonUpdate.UseVisualStyleBackColor = false;
+            buttonSave.Click += buttonSave_Click;
             // 
             // buttonClear
             // 
@@ -206,7 +200,7 @@
             buttonClear.FlatStyle = FlatStyle.Flat;
             buttonClear.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             buttonClear.ForeColor = Color.FromArgb(55, 65, 81);
-            buttonClear.Location = new Point(1266, 27);
+            buttonClear.Location = new Point(1111, 27);
             buttonClear.Name = "buttonClear";
             buttonClear.Size = new Size(130, 38);
             buttonClear.TabIndex = 3;
@@ -260,6 +254,7 @@
             textBoxSearch.Name = "textBoxSearch";
             textBoxSearch.Size = new Size(205, 30);
             textBoxSearch.TabIndex = 2;
+            textBoxSearch.TextChanged += textBoxSearch_TextChanged;
             // 
             // dataGridView
             // 
@@ -295,12 +290,14 @@
             updateToolStripMenuItem.Name = "updateToolStripMenuItem";
             updateToolStripMenuItem.Size = new Size(122, 24);
             updateToolStripMenuItem.Text = "Edit ";
+            updateToolStripMenuItem.Click += updateToolStripMenuItem_Click;
             // 
             // deleteToolStripMenuItem
             // 
             deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
             deleteToolStripMenuItem.Size = new Size(122, 24);
             deleteToolStripMenuItem.Text = "Delete";
+            deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
             // 
             // Expenses
             // 
@@ -334,7 +331,6 @@
         private Panel panelContent;
         private Panel panelForm;
         private Button buttonSave;
-        private Button buttonUpdate;
         private Button buttonClear;
         private ComboBox comboBox2;
         private TextBox textBox1;
@@ -345,5 +341,6 @@
         private Label label1;
         private TextBox textBox2;
         private DateTimePicker dateTimePicker1;
+        private Label label5;
     }
 }

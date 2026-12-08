@@ -235,7 +235,7 @@ namespace CafePos.Models
     {
         public static string ConnectionString()
         {
-            return @"Server=. ;Database=ZADSOL_CAFE_ELITE_GRILL_2.0 ;  Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;";
+            return @"Server=. ;Database=UA_CAFE_POS ;  Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;";
             //return @"Server=. ;Database=CafePos;  Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;";
             //return @"Server=UMERPC\SQLEXPRESS ;Database=POS ; Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;";
         }

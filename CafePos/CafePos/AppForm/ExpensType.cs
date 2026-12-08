@@ -5,7 +5,8 @@ namespace CafePos.AppForm
 {
     public partial class ExpensType : UserControl
     {
-        private string Getid { get; set; } = string.Empty;
+        private int Id { get; set; }
+        private string SpName { get; set; }
         public ExpensType()
         {
             InitializeComponent();
@@ -18,33 +19,31 @@ namespace CafePos.AppForm
             buttonClear.Hide();
             textBoxSearch.Hide();
             labelCount.Hide();
+            SpName = "SpExpensType";
             Common.ConfigureGrid(dataGridView);
-            Common.SetButtonName(button1, button2, button3);
             Reset();
         }
 
         private async void Reset()
         {
-            DataTable dataTable = await Common.GetDataTable("SpExpensType");
+            DataTable dataTable = await Common.GetDataTable(SpName);
             dataGridView.DataSource = dataTable;
 
-            button1.Enabled = true;
-            button2.Enabled = true;
 
             if (dataGridView.Columns.Contains("Id"))
                 dataGridView.Columns["Id"].Visible = false;
 
+            Common.SetButtonName(button1, null, button3);
+
             textBoxName.Text = "";
             textSearchBox.Text = "";
+            Id = 0;
             UpdateCount(dataTable.DefaultView.Count);
-        }
-
-        private void UpdateCount(int count)
+            }
+        private void UpdateCount(int Count)
         {
-            label1.Text = count == 1 ? "1 EXPONS TYPE" : $"{count} EXPONS TYPE";
+         label1.Text = Count == 1 ? "1 Record" : $"{Count} Records";
         }
-
-
         private void textSearchBox_TextChanged(object sender, EventArgs e)
         {
             if (dataGridView.DataSource is not DataTable dataTable)
@@ -69,13 +68,16 @@ namespace CafePos.AppForm
             }
 
             UpdateCount(dataTable.DefaultView.Count);
-
         }
-
         private void button1_Click(object sender, EventArgs e)
         {
             if (textBoxName.Text != string.Empty)
-                GetExecuteNonQuery("Save");
+            {
+                if (Id > 0)
+                    GetExecuteNonQuery("Update");
+                else
+                    GetExecuteNonQuery("Save");
+            }
             else
                 MessageBox.Show("Enter Expens Type", "Warning", MessageBoxButtons.OK);
         }
@@ -83,14 +85,14 @@ namespace CafePos.AppForm
         {
             try
             {
-                var id = StoredProcedure.CreateParameter("@id", Getid, "int");
+                var id = StoredProcedure.CreateParameter("@id", Id.ToString(), "int");
                 var Name = StoredProcedure.CreateParameter("@Name", textBoxName.Text, "string");
                 var Action = StoredProcedure.CreateParameter("@Action", _Action, "string");
                 if (_Action == "Save")
                     StoredProcedure.GetExecuteNonQuery("SpExpensType", Action, Name);
                 else if (_Action == "Update")
                     StoredProcedure.GetExecuteNonQuery("SpExpensType", Action, id, Name);
-                else if (_Action == "Delete") StoredProcedure.GetExecuteNonQuery("SpExpensType", Action, id);
+
 
                 Reset();
             }
@@ -108,32 +110,22 @@ namespace CafePos.AppForm
                     return;
 
                 dataGridView.CurrentRow.Selected = true;
-                Getid = dataGridView.CurrentRow.Cells[0].Value.ToString();
+                Id = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
                 textBoxName.Text = dataGridView.CurrentRow.Cells[2].Value.ToString();
-                button1.Enabled = false;
-                button2.Enabled = true;
-
+                Common.SetButtonName(null, button1, button3);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
         }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            if (textBoxName.Text != string.Empty)
-                GetExecuteNonQuery("Update");
-            else
-                MessageBox.Show("Enter Item Name", "Warning", MessageBoxButtons.OK);
-        }
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Delete this unit?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            Id = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
+            if (Id > 0)
             {
-                Getid = dataGridView.CurrentRow.Cells[0].Value.ToString();
-                if (Getid != null)
-                    GetExecuteNonQuery("Delete");
+                Common.DeleteRow(SpName, Id);
+                Reset();
             }
         }
         private void button3_Click(object sender, EventArgs e)

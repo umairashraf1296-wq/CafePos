@@ -24,16 +24,13 @@ namespace CafePos.AppForm
         {
             try
             {
-                DataTable dt = await Common.GetDataTable("SpPurchaseOrderList");
+                DataTable dt =await Common.GetDataTable("SpPurchaseOrderList");
                 dataGridView.DataSource = dt;
-
-                int sum = 0;
-                for (int i = 0; i < dataGridView.Rows.Count; ++i)
-                {
-                    sum += Convert.ToInt32(dataGridView.Rows[i].Cells[2].Value);
-                }
-
-                label4.Text = sum.ToString();
+            
+                if (dataGridView.Columns.Contains("Id"))
+                    dataGridView.Columns["Id"].Visible = false;
+                
+                ApplySearch();
             }
             catch (Exception ex)
             {
@@ -51,14 +48,7 @@ namespace CafePos.AppForm
                 var Action = StoredProcedure.CreateParameter("@Action", "FromTo", "string");
                 DataTable dt = await StoredProcedure.GetDataTable("SpPurchaseOrderList", From, To, Action);
                 dataGridView.DataSource = dt;
-
-                int sum = 0;
-                for (int i = 0; i < dataGridView.Rows.Count; ++i)
-                {
-                    sum += Convert.ToInt32(dataGridView.Rows[i].Cells[2].Value);
-                }
-
-                label4.Text = sum.ToString();
+                ApplySearch();
             }
             catch (Exception ex)
             {
@@ -66,12 +56,54 @@ namespace CafePos.AppForm
             }
         }
 
+        private void textBoxSearch_TextChanged(object sender, EventArgs e)
+        {
+            ApplySearch();
+        }
+
+        private void ApplySearch()
+        {
+            if (dataGridView.DataSource is not DataTable dataTable)
+            {
+                UpdateSummary(0, 0);
+                return;
+            }
+
+            string searchText = textBoxSearch.Text.Trim()
+                .Replace("'", "''")
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("*", "[*]");
+
+            dataTable.DefaultView.RowFilter = string.IsNullOrEmpty(searchText)
+                ? string.Empty
+                : string.Join(" OR ", dataTable.Columns.Cast<DataColumn>()
+                    .Select(column =>
+                        $"CONVERT([{column.ColumnName}], 'System.String') LIKE '%{searchText}%'"));
+
+            decimal total = 0;
+            foreach (DataRowView row in dataTable.DefaultView)
+            {
+                if (dataTable.Columns.Contains("Total Amount") &&
+                    row["Total Amount"] != DBNull.Value)
+                {
+                    total += Convert.ToDecimal(row["Total Amount"]);
+                }
+            }
+
+            UpdateSummary(dataTable.DefaultView.Count, total);
+        }
+
+        private void UpdateSummary(int count, decimal total)
+        {
+            labelCount.Text = count == 1
+                ? "1 PURCHASE ORDER"
+                : $"{count} PURCHASE ORDERS";
+            label4.Text = total.ToString("N0");
+        }
 
         #region No Need 
 
-        //private void buttonSave_Click(object sender, EventArgs e)
-        //{
-        //}
         private void dataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 

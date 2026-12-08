@@ -14,7 +14,7 @@ namespace CafePos.AppForm
         public ItemStock()
         {
             InitializeComponent();
-            panelHeader.Show();
+            panelHeader.Hide();//.Show();
             printDocument.DocumentName = "Ingredients Stock";
             printDocument.PrintPage += PrintDocument_PrintPage;
             printPreviewDialog.Document = printDocument;

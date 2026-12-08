@@ -1,6 +1,6 @@
-﻿using CafePos.Models;
+﻿using System.Data; 
+using CafePos.Models;
 using System.ComponentModel;
-using System.Data;
 
 namespace CafePos.AppForm
 {
@@ -24,29 +24,18 @@ namespace CafePos.AppForm
 
         private async void Reset()
         {
-            try
-            {
-                DataTable dataTable = await Common.GetDataTable(SpName);
-                dataGridView.DataSource = dataTable;
+            DataTable dataTable = await Common.GetDataTable(SpName);
+            dataGridView.DataSource = dataTable;
 
-                if (dataGridView.Columns.Contains("Id"))
-                    dataGridView.Columns["Id"].Visible = false;
+            if (dataGridView.Columns.Contains("Id"))
+                dataGridView.Columns["Id"].Visible = false;
 
-                PhoneNumbertext.Text = "";
-                textBoxName.Text = "";
-                textBoxSearch.Text = "";
-                Id = 0;
-                UpdateCount(dataTable.Rows.Count);
-                Common.SetButtonName(buttonSave, null, buttonClear);
-            }
-            catch (Exception es)
-            {
-                MessageBox.Show(es.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-        private void UpdateCount(int count)
-        {
-            labelCount.Text = count == 1 ? "1 WAITER" : $"{count} WAITERS";
+            PhoneNumbertext.Text = "";
+            textBoxName.Text = "";
+            textBoxSearch.Text = "";
+            Id = 0;
+            UpdateCount(dataTable.DefaultView.Count);
+            Common.SetButtonName(buttonSave, null, buttonClear);
         }
 
         private void buttonSave_Click(object sender, EventArgs e)
@@ -95,14 +84,11 @@ namespace CafePos.AppForm
         }
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Are you sure to delete this recore?", "Message", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            Id = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
+            if (Id > 0)
             {
-                Id = Convert.ToInt16(dataGridView.CurrentRow.Cells[0].Value.ToString());
-                if (Id > 0)
-                {
-                    Common.DeleteRow(SpName, Id);
-                    Reset();
-                }
+                Common.DeleteRow(SpName, Id);
+                Reset();
             }
         }
 
@@ -110,9 +96,7 @@ namespace CafePos.AppForm
         {
 
             if (dataGridView.DataSource is not DataTable dataTable)
-            {
                 return;
-            }
 
             string searchText = textBoxSearch.Text.Trim().Replace("'", "''");
             if (string.IsNullOrEmpty(searchText))
@@ -131,10 +115,12 @@ namespace CafePos.AppForm
                     : string.Join(" OR ", nameColumns.Select(column =>
                         $"CONVERT([{column}], 'System.String') LIKE '%{searchText}%'"));
             }
-
             UpdateCount(dataTable.DefaultView.Count);
         }
-
+        private void UpdateCount(int Count)
+        {
+            labelCount.Text = Count == 1 ? "1 Record" : $"{Count} Records";
+        }
         private void buttonClear_Click(object sender, EventArgs e)
         {
             Reset();

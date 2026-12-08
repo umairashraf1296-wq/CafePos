@@ -13,12 +13,10 @@ namespace CafePos.AppForm
         private void SalesReport_Load(object sender, EventArgs e)
         {
             Common.ConfigureGrid(dataGridView);
+            labellist.Text = "MONTHLY SALES REPORT";
             Reset();
-            textBoxSearch.Hide();
-            labelCount.Hide();
-            buttonPrint.Hide();
-            this.labellist.Text = "SALES REPORT LIST";
         }
+
         private async void Reset()
         {
             try
@@ -26,61 +24,54 @@ namespace CafePos.AppForm
                 string query = "Select FORMAT(CreatedOn, 'MMMM-yyyy') As DATE,floor(Sum(NetAmount)) As [TOTAL AMOUNT] from [SalesOrder] Group by FORMAT(CreatedOn, 'MMMM-yyyy') ";
                 DataTable dataTable = await StoredProcedure.GetDataTable(query);
                 dataGridView.DataSource = dataTable;
-
-                int sum = 0;
-                for (int i = 0; i < dataGridView.Rows.Count; ++i)
-                {
-                    sum += Convert.ToInt32(dataGridView.Rows[i].Cells[1].Value);
-                }
-
-                label4.Text = sum.ToString();
-                UpdateCount(dataTable.DefaultView.Count);
+                ApplySearch();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void panelGrid_Paint(object sender, PaintEventArgs e)
+        private void textSearchBox_TextChanged(object sender, EventArgs e)
         {
-
-        }
-        private void UpdateCount(int count)
-        {
-            labelCount.Text = count == 1 ? "" : $"{count} ";
+            ApplySearch();
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
+        private void ApplySearch()
         {
             if (dataGridView.DataSource is not DataTable dataTable)
+            {
+                UpdateSummary(0, 0);
                 return;
-
-            string searchText = textSearchBox.Text.Trim().Replace("'", "''");
-            if (string.IsNullOrEmpty(searchText))
-            {
-                dataTable.DefaultView.RowFilter = string.Empty;
-            }
-            else
-            {
-                string[] nameColumns = dataTable.Columns.Cast<DataColumn>()
-                    .Where(column => column.DataType == typeof(string))
-                    .Select(column => column.ColumnName)
-                    .ToArray();
-
-                dataTable.DefaultView.RowFilter = nameColumns.Length == 0
-                    ? string.Empty
-                    : string.Join(" OR ", nameColumns.Select(column =>
-                        $"CONVERT([{column}], 'System.String') LIKE '%{searchText}%'"));
-            }
-            int sum = 0;
-            for (int i = 0; i < dataGridView.Rows.Count; ++i)
-            {
-                sum += Convert.ToInt32(dataGridView.Rows[i].Cells[1].Value);
             }
 
-            label4.Text = sum.ToString();
-            UpdateCount(dataTable.DefaultView.Count);
+            string searchText = textSearchBox.Text.Trim()
+                .Replace("'", "''")
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("*", "[*]");
+
+            dataTable.DefaultView.RowFilter = string.IsNullOrEmpty(searchText)
+                ? string.Empty
+                : $"CONVERT([DATE], 'System.String') LIKE '%{searchText}%'";
+
+            decimal total = 0;
+            foreach (DataRowView row in dataTable.DefaultView)
+            {
+                if (dataTable.Columns.Contains("TOTAL AMOUNT") &&
+                    row["TOTAL AMOUNT"] != DBNull.Value)
+                {
+                    total += Convert.ToDecimal(row["TOTAL AMOUNT"]);
+                }
+            }
+
+            UpdateSummary(dataTable.DefaultView.Count, total);
+        }
+
+        private void UpdateSummary(int count, decimal total)
+        {
+            labelCount.Text = count == 1 ? "1 MONTH" : $"{count} MONTHS";
+            label4.Text = total.ToString("N0");
         }
     }
 }

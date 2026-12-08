@@ -88,7 +88,7 @@ namespace CafePos.AppForm
             dataGridView.RowHeadersWidth = 51;
             dataGridView.RowTemplate.Height = 38;
             dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView.Size = new Size(1477, 488);
+            dataGridView.Size = new Size(1477, 597);
             dataGridView.TabIndex = 3;
             dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
@@ -135,7 +135,7 @@ namespace CafePos.AppForm
             panelGrid.Controls.Add(dataGridView);
             panelGrid.Location = new Point(24, 24);
             panelGrid.Name = "panelGrid";
-            panelGrid.Size = new Size(1518, 565);
+            panelGrid.Size = new Size(1518, 674);
             panelGrid.TabIndex = 1;
             // 
             // panelContent
